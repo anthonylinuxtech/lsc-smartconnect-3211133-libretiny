@@ -3,8 +3,8 @@ Reverse engineering et configuration multiprise Action LSC (ref.3211133) basée 
 
 # LSC Smart Connect Multiprise (Ref. 3211133)
 
-Ce dépôt documente le reverse engineering et la configuration ESPHome/LibreTiny pour la multiprise LSC Smart Connect vendue chez Action (référence 3211133).
-https://www.action.com/fr-fr/p/3211133/multiprise-connectee-lsc-smart-connect/
+Ce dépôt documente le reverse engineering et la configuration ESPHome/LibreTiny pour la multiprise LSC Smart Connect vendue chez Action [(référence 3211133)](https://www.action.com/fr-fr/p/3211133/multiprise-connectee-lsc-smart-connect/).
+
 
 ## 🔧 Caractéristiques
 - Module WiFi : Tuya CBU (BK7231N)
@@ -32,7 +32,7 @@ https://www.action.com/fr-fr/p/3211133/multiprise-connectee-lsc-smart-connect/
 ## 🧰 Firmware
 Basé sur [LibreTiny](https://github.com/libretiny-eu/libretiny) (BK7231N).
 
-Fichier ESPHome : [multiprise_lsc3211133.yaml](esphome/multiprise_lsc3211133.yaml)
+Fichier ESPHome : [multiprise_lsc3211133.yaml](multiprise_lsc3211133.yaml)
 
 ## ⚡ Flashage
 Connexion UART :
@@ -41,6 +41,8 @@ Connexion UART :
 - GND commun
 - 3.3 V uniquement
 - BOOT (P7) à GND au démarrage pour mode flash (facultatif)
+
+PS : Flash réalisé en UART avec un FTDI232 avec le logiciel [ltchiptool](https://github.com/libretiny-eu/ltchiptool) une fois le fichier .yaml compilé au format .uf2
 
 ## 🧪 Crédit
 Reverse engineering et configuration réalisés par @anthonylinuxtech .
