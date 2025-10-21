@@ -45,6 +45,6 @@ Connexion UART :
 PS : Flash réalisé en UART avec un FTDI232 avec le logiciel [ltchiptool](https://github.com/libretiny-eu/ltchiptool) une fois le fichier .yaml compilé au format .uf2
 
 ## 🧪 Crédit
-Reverse engineering et configuration réalisés par @anthonylinuxtech .
+Reverse engineering et configuration réalisés par [anthonylinuxtech](https://github.com/anthonylinuxtech) .
 
 ---
