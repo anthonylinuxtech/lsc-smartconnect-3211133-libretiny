@@ -1,0 +1,128 @@
+esphome:
+  name: multiprise-lsc3211133
+  friendly_name: Multiprise
+
+bk72xx:
+  board: cbu
+
+# Enable logging
+logger:
+
+# Enable Home Assistant API
+api:
+  encryption:
+    key: "your_api_key"
+
+ota:
+  - platform: esphome
+    password: "your_ota_passworf"
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  # Enable fallback hotspot (captive portal) in case wifi connection fails
+  ap:
+    ssid: "Multiprise"
+    password: "your_ap_password"
+
+captive_portal:
+
+# --- Capteur d’énergie BL0937 ---
+sensor:
+  - platform: hlw8012
+    model: BL0937
+    cf_pin: 17
+    cf1_pin: 9
+    sel_pin: 14
+    current:
+      name: "Courant"
+      unit_of_measurement: A
+      accuracy_decimals: 3
+    voltage:
+      name: "Tension"
+      unit_of_measurement: V
+      accuracy_decimals: 1
+    power:
+      name: "Puissance"
+      unit_of_measurement: W
+      accuracy_decimals: 1
+    change_mode_every: 3
+    update_interval: 5s
+
+# --- Relais + LEDs correspondantes ---
+switch:
+  - platform: gpio
+    pin: 7
+    name: "Relais 1"
+    id: relay1
+    on_turn_on:
+      - light.turn_on: led1
+    on_turn_off:
+      - light.turn_off: led1
+
+  - platform: gpio
+    pin: 6
+    name: "Relais 2"
+    id: relay2
+    on_turn_on:
+      - light.turn_on: led2
+    on_turn_off:
+      - light.turn_off: led2
+
+  - platform: gpio
+    pin: 24     # ✅ corrigé
+    name: "Relais 3"
+    id: relay3
+    on_turn_on:
+      - light.turn_on: led3
+    on_turn_off:
+      - light.turn_off: led3
+
+# --- LEDs d’état ---
+light:
+  - platform: binary
+    name: "LED Relais 1"
+    id: led1
+    output: led1_output
+  - platform: binary
+    name: "LED Relais 2"
+    id: led2
+    output: led2_output
+
+  - platform: binary
+    name: "LED Relais 3"
+    id: led3
+    output: led3_output
+
+output:
+  - platform: gpio
+    pin: 26
+    id: led1_output
+    inverted: True
+  - platform: gpio
+    pin: 8
+    id: led2_output
+    inverted: True
+  - platform: gpio
+    pin: 23
+    id: led3_output
+    inverted: True
+
+status_led:
+  pin:
+    number: 16
+    inverted: true
+
+# --- Bouton physique ---
+binary_sensor:
+  - platform: gpio
+    pin:
+      number: 15
+      mode: INPUT_PULLUP
+      inverted: true
+    name: "Bouton principal"
+    on_press:
+      - switch.toggle: relay1
+      - switch.toggle: relay2
+      - switch.toggle: relay3
+    
